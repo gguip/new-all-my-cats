@@ -27,7 +27,7 @@ const es: typeof en = {
       'Esta es la casa de diecisiete bobalicones rescatados, cada uno con una personalidad completamente ridícula — así que evaluamos a cada uno en las características que de verdad importan.',
     features: [
       { label: 'Siestas al Sol', tag: 'gato durmiendo la siesta al sol' },
-      { label: 'Un Poco de Caos', tag: 'gato tirando cosas' },
+      { label: 'Un Poco de Cariño', tag: 'dos gatos acurrucándose' },
       { label: 'Zoomies Infinitos', tag: 'gato en pleno zoomie' },
     ],
   },

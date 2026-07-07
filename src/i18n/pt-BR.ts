@@ -27,7 +27,7 @@ const ptBR: typeof en = {
       'Esta é a casa de dezessete bobões resgatados, cada um com uma personalidade completamente ridícula — então avaliamos cada um deles nas características que realmente importam.',
     features: [
       { label: 'Sonecas ao Sol', tag: 'gato tirando soneca no sol' },
-      { label: 'Um Pouco de Caos', tag: 'gato derrubando coisas' },
+      { label: 'Um Pouco de Carinho', tag: 'dois gatos se acariciando' },
       { label: 'Zoomies Infinitos', tag: 'gato em pleno zoomie' },
     ],
   },

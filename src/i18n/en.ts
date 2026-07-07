@@ -25,7 +25,7 @@ export default {
       'This is home to seventeen rescued goofballs, each with their own completely ridiculous personality — so we rated every single one of them on the traits that actually matter.',
     features: [
       { label: 'Sunbeam Naps', tag: 'cat napping in a sunbeam' },
-      { label: 'A Little Chaos', tag: 'cat knocking things over' },
+      { label: 'A Little Affection', tag: 'two cats cuddling' },
       { label: 'Endless Zoomies', tag: 'cat mid-zoomies' },
     ],
   },

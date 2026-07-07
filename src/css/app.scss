@@ -143,7 +143,7 @@ h1,h2,h3,h4,.disp{
 .features{
   display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:70px;align-items:start;
 }
-.feature{text-align:center;}
+.feature{text-align:center;position:relative;z-index:2;}
 .feature:nth-child(1){margin-top:60px;}
 .feature:nth-child(3){margin-top:30px;}
 .feature__label{font-family:var(--font-display);font-weight:var(--fw-semibold);letter-spacing:var(--ls-label);font-size:14px;text-transform:uppercase;color:var(--olive-2);margin-bottom:14px;}

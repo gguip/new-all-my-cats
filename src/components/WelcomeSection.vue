@@ -15,11 +15,11 @@ const scatter = [
   { x: '8%', y: '64%', r: 10, s: 30, c: 'var(--tan-2)', o: 0.5 },
   { x: '88%', y: '70%', r: -14, s: 30, c: 'var(--tan-2)', o: 0.5 },
 ]
-const featureCls = ['photo--sq', 'photo--wide', 'photo--wide']
+const featureCls = ['photo--sq', 'photo--sq', 'photo--sq']
 const featureVideos: ({ webm: string; mp4: string } | null)[] = [
   { webm: '/cats/sonecas.webm', mp4: '/cats/sonecas.mp4' },
-  null,
-  null,
+  { webm: '/cats/carinho.webm', mp4: '/cats/carinho.mp4' },
+  { webm: '/cats/zoomies.webm', mp4: '/cats/zoomies.mp4' },
 ]
 </script>
 
