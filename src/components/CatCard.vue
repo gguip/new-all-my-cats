@@ -64,16 +64,18 @@ onBeforeUnmount(cleanup)
 
 <template>
   <div ref="root" class="cat-card" :class="{ 'cat-card--memorial': props.cat.memorial }">
-    <AppPhoto
-      :src="photoUrl(props.cat)"
-      :label="td('cat.photoTag', { name: props.cat.name })"
-      :cls="props.cat.memorial ? 'photo--memorial' : ''"
-    />
-    <h4>
-      {{ props.cat.name }}
-      <span v-if="props.cat.memorial" class="cat-card__star" :title="td('cat.memorial')">★</span>
-      <span v-if="ageLabel" class="cat-card__age">{{ ageLabel }}</span>
-    </h4>
+    <div class="cat-card__sticker">
+      <AppPhoto
+        :src="photoUrl(props.cat)"
+        :label="td('cat.photoTag', { name: props.cat.name })"
+        :cls="props.cat.memorial ? 'photo--sticker photo--memorial' : 'photo--sticker'"
+      />
+      <h4 class="cat-card__tape">
+        {{ props.cat.name }}
+        <span v-if="props.cat.memorial" class="cat-card__star" :title="td('cat.memorial')">★</span>
+      </h4>
+    </div>
+    <p v-if="ageLabel" class="cat-card__age">{{ ageLabel }}</p>
     <div class="cat-stats">
       <AttributeBar
         v-for="(a, i) in props.attrs"
