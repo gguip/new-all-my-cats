@@ -66,6 +66,8 @@ describe('CatCard', () => {
   it('memorial cat: star inside the tape, frame has sticker and memorial classes', () => {
     const w = mount(CatCard, { props: { cat: bisteca, attrs: ATTRS }, global: { plugins: [i18n] } })
     expect(w.get('h4.cat-card__tape .cat-card__star').text()).toBe('★')
+    expect(w.get('.cat-card__star').attributes('title')).toBe(i18n.global.t('cat.memorial'))
+    expect(w.get('h4.cat-card__tape').text()).toContain('Bisteca')
     expect(w.get('.photo').classes()).toEqual(
       expect.arrayContaining(['photo--sticker', 'photo--memorial']),
     )
