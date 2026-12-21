@@ -227,6 +227,19 @@
   transition:
     transform 0.12s ease,
     box-shadow 0.12s ease;
+  /* sticker outline: stacked white drop-shadows + soft lift shadow (gallery look, scaled down) */
+  --tcard-outline: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)
+    drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
+    drop-shadow(0 3px 3px rgba(60, 50, 20, 0.28));
+}
+.tcard:nth-child(3n + 1) {
+  --tcard-tilt: -2.5deg;
+}
+.tcard:nth-child(3n + 2) {
+  --tcard-tilt: 1.5deg;
+}
+.tcard:nth-child(3n) {
+  --tcard-tilt: -1deg;
 }
 .tcard:hover,
 .tcard:focus-visible {
@@ -238,27 +251,64 @@
   border-color: var(--orange);
   box-shadow: 0 0 0 2px var(--orange);
 }
+.tcard__sticker {
+  position: relative;
+  /* room for the half of the tape hanging below the photo */
+  margin-bottom: 14px;
+}
 .tcard__photo {
-  height: 70px;
+  aspect-ratio: 1 / 1;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.06);
+  background: repeating-linear-gradient(135deg, var(--tan-2) 0 10px, var(--tan) 10px 20px);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 10px;
   color: rgba(0, 0, 0, 0.45);
-  margin-bottom: 8px;
-  overflow: hidden;
+  overflow: visible;
 }
 .tcard__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   display: block;
+  width: 88%;
+  height: auto;
+  align-self: flex-end;
+  object-fit: contain;
+  filter: var(--tcard-outline);
+  transform: rotate(var(--tcard-tilt, 0deg));
+  transition: transform 0.25s ease;
+}
+.tcard:hover .tcard__photo img,
+.tcard:focus-visible .tcard__photo img {
+  transform: rotate(0deg);
+}
+/* grey cat only (grayscale first so the outline stays white); striped paper keeps its colour */
+.tcard__photo--memorial img {
+  filter: grayscale(1) var(--tcard-outline);
 }
 .tcard__name {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13px;
+}
+.tcard__tape {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%) rotate(calc(var(--tcard-tilt, 0deg) * -0.6));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  max-width: calc(100% + 8px);
+  padding: 3px 7px;
+  line-height: 1.2;
+  background: rgba(255, 250, 235, 0.92);
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(60, 50, 20, 0.16);
+}
+.tcard__star {
+  color: var(--orange);
+  cursor: help;
 }
 .tcard__birth {
   font-size: 12px;
@@ -291,4 +341,10 @@
   letter-spacing: 0.5px;
   opacity: 0.7;
   margin: 4px 0 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcard__photo img {
+    transition: none;
+  }
 }

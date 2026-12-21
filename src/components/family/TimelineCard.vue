@@ -36,17 +36,20 @@ watch(
     @click.stop="$emit('select', props.cat.name)"
     @keydown.enter.space.prevent.stop="$emit('select', props.cat.name)"
   >
-    <div class="tcard__photo">
-      <img
-        v-if="!photoFailed"
-        :src="photoUrl(props.cat)"
-        :alt="td('cat.photoTag', { name: props.cat.name })"
-        @error="photoFailed = true"
-      />
-      <span v-else>{{ td('cat.photoTag', { name: props.cat.name }) }}</span>
-    </div>
-    <div class="tcard__name">
-      <span class="sexdot" :class="sexCls(props.cat.sex)" />{{ props.cat.name || '—' }}
+    <div class="tcard__sticker">
+      <div class="tcard__photo" :class="{ 'tcard__photo--memorial': props.cat.memorial }">
+        <img
+          v-if="!photoFailed"
+          :src="photoUrl(props.cat)"
+          :alt="td('cat.photoTag', { name: props.cat.name })"
+          @error="photoFailed = true"
+        />
+        <span v-else>{{ td('cat.photoTag', { name: props.cat.name }) }}</span>
+      </div>
+      <div class="tcard__name tcard__tape">
+        <span class="sexdot" :class="sexCls(props.cat.sex)" />{{ props.cat.name || '—' }}
+        <span v-if="props.cat.memorial" class="tcard__star" :title="td('cat.memorial')">★</span>
+      </div>
     </div>
     <div v-if="props.cat.birth" class="tcard__birth">{{ props.cat.birth }}</div>
   </div>
