@@ -26,19 +26,21 @@ function mountWelcome() {
 }
 
 describe('WelcomeSection feature cards', () => {
-  it('renders a single video for the Sonecas card', () => {
+  it('renders one video per feature card, in order', () => {
     const wrapper = mountWelcome()
+    expect(wrapper.findAll('.feature')).toHaveLength(3)
     const videos = wrapper.findAll('video')
-    expect(videos).toHaveLength(1)
-    const sources = videos[0]!.findAll('source')
-    expect(sources[0]!.attributes('src')).toBe('/cats/sonecas.webm#t=0.001')
-    expect(sources[1]!.attributes('src')).toBe('/cats/sonecas.mp4#t=0.001')
+    expect(videos).toHaveLength(3)
+    const names = ['sonecas', 'carinho', 'zoomies']
+    videos.forEach((video, i) => {
+      const sources = video.findAll('source')
+      expect(sources[0]!.attributes('src')).toBe(`/cats/${names[i]}.webm#t=0.001`)
+      expect(sources[1]!.attributes('src')).toBe(`/cats/${names[i]}.mp4#t=0.001`)
+    })
   })
 
-  it('keeps placeholder tags for the other two cards', () => {
+  it('renders no placeholder tags once every card has a video', () => {
     const wrapper = mountWelcome()
-    // 3 feature cards total: 1 video + 2 placeholder tags.
-    expect(wrapper.findAll('.feature')).toHaveLength(3)
-    expect(wrapper.findAll('.photo__tag')).toHaveLength(2)
+    expect(wrapper.findAll('.photo__tag')).toHaveLength(0)
   })
 })
