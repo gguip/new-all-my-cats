@@ -1,6 +1,7 @@
 import { defineBoot } from '#q-app/wrappers'
 import { createI18n } from 'vue-i18n'
 import messages from 'src/i18n'
+import { bindHtmlLang } from 'src/utils/htmlLang'
 
 export type MessageLanguages = keyof typeof messages
 export type MessageSchema = (typeof messages)['en']
@@ -26,7 +27,7 @@ function initialLocale(): MessageLanguages {
 }
 
 export default defineBoot(({ app }) => {
-  const i18n = createI18n<{ message: MessageSchema }, MessageLanguages>({
+  const i18n = createI18n<{ message: MessageSchema }, MessageLanguages, false>({
     locale: initialLocale(),
     fallbackLocale: 'en',
     legacy: false,
@@ -34,4 +35,5 @@ export default defineBoot(({ app }) => {
     messages,
   })
   app.use(i18n)
+  bindHtmlLang(i18n.global.locale)
 })
