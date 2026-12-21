@@ -28,4 +28,11 @@ describe('AppPhoto', () => {
     const w = mount(AppPhoto, { props: { cls: 'photo--memorial' } })
     expect(w.get('.photo').classes()).toContain('photo--memorial')
   })
+
+  it('lazy-loads and async-decodes the image so off-screen photos do not block the page', () => {
+    const w = mount(AppPhoto, { props: { src: '/cats/nina.webp', label: 'foto de Nina' } })
+    const img = w.get('img')
+    expect(img.attributes('loading')).toBe('lazy')
+    expect(img.attributes('decoding')).toBe('async')
+  })
 })

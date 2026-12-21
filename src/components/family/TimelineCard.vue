@@ -42,6 +42,8 @@ watch(
           v-if="!photoFailed"
           :src="photoUrl(props.cat)"
           :alt="td('cat.photoTag', { name: props.cat.name })"
+          loading="lazy"
+          decoding="async"
           @error="photoFailed = true"
         />
         <span v-else>{{ td('cat.photoTag', { name: props.cat.name }) }}</span>

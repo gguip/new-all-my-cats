@@ -64,4 +64,10 @@ describe('TimelineCard', () => {
     await w.get('.tcard__photo img').trigger('error')
     expect(w.get('.tcard__sticker .tcard__photo span').text()).toBe('foto de Mingau')
   })
+
+  it('lazy-loads and async-decodes the photo', () => {
+    const img = mountCard().get('.tcard__photo img')
+    expect(img.attributes('loading')).toBe('lazy')
+    expect(img.attributes('decoding')).toBe('async')
+  })
 })
