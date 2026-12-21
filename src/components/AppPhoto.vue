@@ -19,7 +19,14 @@ watch(
 
 <template>
   <div class="photo" :class="cls">
-    <img v-if="src && !failed" :src="src" :alt="label" @error="failed = true" />
+    <img
+      v-if="src && !failed"
+      :src="src"
+      :alt="label"
+      loading="lazy"
+      decoding="async"
+      @error="failed = true"
+    />
     <span v-else class="photo__tag">{{ label }}</span>
   </div>
 </template>
