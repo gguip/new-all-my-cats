@@ -10,7 +10,7 @@ A playful single-page site for **Catastrophe** — a home full of cats. Built wi
 
 ## ✨ Features
 
-- 🏠 **Landing page** — hero, welcome, support, FAQ and contact sections
+- 🏠 **Landing page** — hero, welcome, support and FAQ sections
 - 🐱 **Cat gallery** — meet every cat with personality attribute bars
 - 📜 **Family timeline** (`/familia`) — year-bucket timeline of when each cat joined, with a name-based detail panel
 - 🌍 **i18n** — Portuguese 🇧🇷, English 🇬🇧 and Spanish 🇪🇸, with the choice persisted in `localStorage`

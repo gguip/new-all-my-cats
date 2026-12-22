@@ -4,7 +4,7 @@ import WelcomeSection from 'src/components/WelcomeSection.vue'
 import CatGallery from 'src/components/CatGallery.vue'
 import SupportSection from 'src/components/SupportSection.vue'
 import FaqSection from 'src/components/FaqSection.vue'
-import ContactFooter from 'src/components/ContactFooter.vue'
+import AppFooter from 'src/components/AppFooter.vue'
 </script>
 
 <template>
@@ -14,6 +14,6 @@ import ContactFooter from 'src/components/ContactFooter.vue'
     <CatGallery />
     <SupportSection />
     <FaqSection />
-    <ContactFooter />
+    <AppFooter />
   </main>
 </template>

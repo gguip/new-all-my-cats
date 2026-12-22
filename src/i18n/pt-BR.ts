@@ -2,14 +2,11 @@ import type en from './en'
 
 const ptBR: typeof en = {
   brand: 'Catastrophe',
-  nav: { theCats: 'Os Gatos', about: 'Sobre', support: 'Apoie', sayHi: 'Diga Oi', family: 'Família' },
+  nav: { theCats: 'Os Gatos', about: 'Sobre', support: 'Apoie', family: 'Família' },
   a11y: {
     home: 'Início Catastrophe',
     menu: 'Menu',
     close: 'Fechar',
-    facebook: 'Facebook',
-    instagram: 'Instagram',
-    tiktok: 'TikTok',
   },
   lang: { pt: 'PT', en: 'EN', es: 'ES', ptFull: 'Português', enFull: 'English', esFull: 'Español' },
   hero: {
@@ -91,16 +88,6 @@ const ptBR: typeof en = {
         a: 'É literalmente pra isso que essa página inteira existe. Role pra cima e conheça a turma, uma personalidadezinha caótica por vez.',
       },
     ],
-  },
-  contact: {
-    headPre: 'Venha ',
-    headHl: 'Dizer Oi',
-    col1Title: 'A casa',
-    col1Body: '17 gatos · 1 humano muito cansado · cerca de 4kg de pelo varrido por semana.',
-    col2Title: 'Onde',
-    col2Body: 'Um apartamento aconchegante que, a essa altura, é uns 80% gato em volume.',
-    col3Title: 'Acompanhe o caos',
-    col3Body: 'Sonecas, zoomies e crimes diários — documentados na íntegra.',
   },
   footer: {
     tagline: 'Dezessete gatos. Uma casa. Zero arrependimentos.',

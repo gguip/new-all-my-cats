@@ -12,7 +12,6 @@ const links = [
   { key: 'nav.theCats', href: '#team' },
   { key: 'nav.about', href: '#welcome' },
   { key: 'nav.support', href: '#donate' },
-  { key: 'nav.sayHi', href: '#contact' },
 ] as const
 
 const close = () => {

@@ -68,41 +68,6 @@ export const Heart = defineComponent({
   },
 })
 
-export const IconFacebook = defineComponent({
-  name: 'IconFacebook',
-  props: { size: { type: Number, default: 18 } },
-  setup(props) {
-    return () =>
-      h('svg', { width: props.size, height: props.size, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }, [
-        h('path', { transform: 'translate(0 1)', d: 'M14 8h2.5l.5-3.2h-3V3.1c0-.9.3-1.6 1.7-1.6H17V-1.3C16.7-1.4 15.6-1.5 14.4-1.5c-2.6 0-4.4 1.6-4.4 4.5v2H7v3.2h3V22h4Z' }),
-      ])
-  },
-})
-
-export const IconInstagram = defineComponent({
-  name: 'IconInstagram',
-  props: { size: { type: Number, default: 18 } },
-  setup(props) {
-    return () =>
-      h('svg', { width: props.size, height: props.size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'aria-hidden': 'true' }, [
-        h('rect', { x: 3, y: 3, width: 18, height: 18, rx: 5 }),
-        h('circle', { cx: 12, cy: 12, r: 4 }),
-        h('circle', { cx: 17.4, cy: 6.6, r: 1.1, fill: 'currentColor', stroke: 'none' }),
-      ])
-  },
-})
-
-export const IconTiktok = defineComponent({
-  name: 'IconTiktok',
-  props: { size: { type: Number, default: 18 } },
-  setup(props) {
-    return () =>
-      h('svg', { width: props.size, height: props.size, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }, [
-        h('path', { d: 'M16.5 3c.4 2.2 1.8 3.8 4 4.1v2.7c-1.4.1-2.8-.3-4-1v6.3c0 3.2-2.4 5.6-5.5 5.6S5.5 18.3 5.5 15.2c0-3 2.4-5.2 5.4-5.1v2.8c-1.5-.2-2.7.9-2.7 2.3 0 1.5 1.1 2.5 2.5 2.5 1.5 0 2.6-1.1 2.6-2.8V3Z' }),
-      ])
-  },
-})
-
 export const FlagBR = defineComponent({
   name: 'FlagBR',
   setup() {
