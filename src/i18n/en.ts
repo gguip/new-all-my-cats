@@ -1,13 +1,10 @@
 export default {
   brand: 'Catastrophe',
-  nav: { theCats: 'The Cats', about: 'About', support: 'Support', sayHi: 'Say Hi', family: 'Family' },
+  nav: { theCats: 'The Cats', about: 'About', support: 'Support', family: 'Family' },
   a11y: {
     home: 'Catastrophe home',
     menu: 'Menu',
     close: 'Close',
-    facebook: 'Facebook',
-    instagram: 'Instagram',
-    tiktok: 'TikTok',
   },
   lang: { pt: 'PT', en: 'EN', es: 'ES', ptFull: 'Português', enFull: 'English', esFull: 'Español' },
   hero: {
@@ -57,7 +54,7 @@ export default {
     body: "These seventeen goofballs hit the jackpot. If you'd like to help the cats still looking for their humans, consider donating to a shelter near you — every little bit changes a life.",
     cta: 'Support a Shelter',
     mapQuery: 'cat shelter adoption',
-    photoTag: 'one of the rescues, being held',
+    photoTag: 'black and white cat snuggled in a person’s arms',
   },
   faq: {
     headHl1: 'Frequently',
@@ -89,16 +86,6 @@ export default {
         a: "That's literally what this whole page is for. Scroll up and meet the gang, one chaotic little personality at a time.",
       },
     ],
-  },
-  contact: {
-    headPre: 'Come ',
-    headHl: 'Say Hi',
-    col1Title: 'The household',
-    col1Body: '17 cats · 1 very tired human · roughly 4kg of fur swept up every week.',
-    col2Title: 'Where',
-    col2Body: 'A cozy little apartment that is, at this point, about 80% cat by volume.',
-    col3Title: 'Follow the chaos',
-    col3Body: 'Daily naps, zoomies and crimes — documented in full.',
   },
   footer: {
     tagline: 'Seventeen cats. One house. Zero regrets.',

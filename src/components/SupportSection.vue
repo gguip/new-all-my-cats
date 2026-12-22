@@ -36,7 +36,7 @@ const mapsUrl = computed(
             <p>{{ t('support.body') }}</p>
             <BaseButton :href="mapsUrl" target="_blank" rel="noopener noreferrer">{{ t('support.cta') }}</BaseButton>
           </div>
-          <AppPhoto cls="donate__photo" :label="t('support.photoTag')" />
+          <AppPhoto cls="donate__photo" src="/photos/adocao-colo.webp" :label="t('support.photoTag')" />
         </div>
       </ScrollReveal>
     </div>

@@ -2,14 +2,11 @@ import type en from './en'
 
 const es: typeof en = {
   brand: 'Catastrophe',
-  nav: { theCats: 'Los Gatos', about: 'Sobre', support: 'Apoya', sayHi: 'Saluda', family: 'Familia' },
+  nav: { theCats: 'Los Gatos', about: 'Sobre', support: 'Apoya', family: 'Familia' },
   a11y: {
     home: 'Inicio Catastrophe',
     menu: 'Menú',
     close: 'Cerrar',
-    facebook: 'Facebook',
-    instagram: 'Instagram',
-    tiktok: 'TikTok',
   },
   lang: { pt: 'PT', en: 'EN', es: 'ES', ptFull: 'Português', enFull: 'English', esFull: 'Español' },
   hero: {
@@ -59,7 +56,7 @@ const es: typeof en = {
     body: 'Estos diecisiete bobalicones se sacaron la lotería. Si quieres ayudar a los gatos que aún buscan a sus humanos, considera donar a un refugio cerca de ti — cada granito de arena cambia una vida.',
     cta: 'Apoya un Refugio',
     mapQuery: 'refugio de gatos adopción',
-    photoTag: 'uno de los rescatados, en brazos',
+    photoTag: 'gato blanco y negro acurrucado en brazos de una persona',
   },
   faq: {
     headHl1: 'Preguntas',
@@ -91,16 +88,6 @@ const es: typeof en = {
         a: 'Para eso existe literalmente toda esta página. Sube y conoce a la pandilla, una personalidadcita caótica a la vez.',
       },
     ],
-  },
-  contact: {
-    headPre: 'Ven a ',
-    headHl: 'Saludar',
-    col1Title: 'La casa',
-    col1Body: '17 gatos · 1 humano muy cansado · unos 4kg de pelo barrido cada semana.',
-    col2Title: 'Dónde',
-    col2Body: 'Un apartamento acogedor que, a estas alturas, es un 80% gato en volumen.',
-    col3Title: 'Sigue el caos',
-    col3Body: 'Siestas, zoomies y crímenes diarios — documentados al completo.',
   },
   footer: {
     tagline: 'Diecisiete gatos. Una casa. Cero arrepentimientos.',
