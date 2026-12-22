@@ -59,7 +59,7 @@ const es: typeof en = {
     body: 'Estos diecisiete bobalicones se sacaron la lotería. Si quieres ayudar a los gatos que aún buscan a sus humanos, considera donar a un refugio cerca de ti — cada granito de arena cambia una vida.',
     cta: 'Apoya un Refugio',
     mapQuery: 'refugio de gatos adopción',
-    photoTag: 'uno de los rescatados, en brazos',
+    photoTag: 'gato blanco y negro acurrucado en brazos de una persona',
   },
   faq: {
     headHl1: 'Preguntas',
