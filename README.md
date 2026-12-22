@@ -4,7 +4,7 @@
 
 A playful single-page site for **Catastrophe** — a home full of cats. Built with Vue 3 + Quasar, it features a landing page and a scrolling family timeline of how the whole crew arrived, all in three languages.
 
-🔗 **Live:** _add deploy URL here_
+🔗 **Live:** [allmycats.gguip.dev](https://allmycats.gguip.dev/)
 
 ---
 
