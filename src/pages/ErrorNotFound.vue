@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import BaseButton from 'src/components/BaseButton.vue';
 import { LogoMark, PawPrint } from 'src/components/Illustrations';
 import { CATS } from 'src/data/cats';
 import { photoUrl } from 'src/utils/photoUrl';
@@ -42,7 +41,7 @@ const trail = [0, 1, 2, 3, 4, 5];
 <template>
   <main class="nf">
     <div class="nf__panel">
-      <a href="#/" class="nf__logo" :aria-label="t('a11y.home')"><LogoMark /></a>
+      <router-link to="/" class="nf__logo" :aria-label="t('a11y.home')"><LogoMark /></router-link>
 
       <div class="nf__code">
         <span class="nf__four" aria-hidden="true">4</span>
@@ -63,7 +62,7 @@ const trail = [0, 1, 2, 3, 4, 5];
       <p class="nf__sub">{{ t('notFound.sub') }}</p>
 
       <div class="nf__actions">
-        <BaseButton href="#/" variant="orange">{{ t('notFound.cta') }}</BaseButton>
+        <router-link to="/" class="btn btn--orange">{{ t('notFound.cta') }}</router-link>
         <button type="button" class="btn btn--ghost" @click="reroll">
           {{ t('notFound.reroll') }}
         </button>

@@ -1,15 +1,20 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { createI18n } from 'vue-i18n';
+import { createRouter, createMemoryHistory } from 'vue-router';
 import messages from 'src/i18n';
 import ErrorNotFound from 'src/pages/ErrorNotFound.vue';
 import { CATS } from 'src/data/cats';
 
 const i18n = createI18n({ legacy: false, locale: 'pt-BR', fallbackLocale: 'en', messages });
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [{ path: '/:p(.*)*', component: ErrorNotFound }],
+});
 
 function mountPage(locale: 'pt-BR' | 'en' | 'es' = 'pt-BR') {
   i18n.global.locale.value = locale;
-  return mount(ErrorNotFound, { global: { plugins: [i18n] } });
+  return mount(ErrorNotFound, { global: { plugins: [i18n, router] } });
 }
 
 const living = CATS.filter((c) => !c.memorial).map((c) => c.name);
@@ -34,7 +39,7 @@ describe('ErrorNotFound', () => {
 
   it('links back home', () => {
     const home = mountPage().get('a.btn');
-    expect(home.attributes('href')).toBe('#/');
+    expect(home.attributes('href')).toBe('/');
     expect(home.text()).toBe('Voltar pra casa');
   });
 
