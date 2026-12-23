@@ -48,6 +48,11 @@ const ptBR: typeof en = {
     headEnd: '!',
     sub: 'Todos os 17 — avaliados cientificamente* nas características que mais importam. (*não exatamente científico.)',
   },
+  memorial: {
+    title: 'Lá no céu dos gatos',
+    sub: 'Eles não estão mais aqui, mas cada canto da casa ainda tem um pouquinho deles.',
+    since: 'desde {year}',
+  },
   support: {
     headPre: 'Compartilhe o ',
     headHl1: 'Amor',
