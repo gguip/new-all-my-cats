@@ -15,9 +15,9 @@ const { t } = useI18n()
 
 const AREA = { width: 1600, height: 900 }
 const stars = [
-  { size: 'small', shadow: starField(140, { ...AREA, seed: 11, minAlpha: 0.25, maxAlpha: 0.6 }) },
-  { size: 'mid', shadow: starField(45, { ...AREA, seed: 23, minAlpha: 0.5, maxAlpha: 0.9 }) },
-  { size: 'big', shadow: starField(14, { ...AREA, seed: 37, minAlpha: 0.8, maxAlpha: 1 }) },
+  { size: 'small', shadow: starField(350, { ...AREA, seed: 11, minAlpha: 0.25, maxAlpha: 0.6 }) },
+  { size: 'mid', shadow: starField(113, { ...AREA, seed: 23, minAlpha: 0.5, maxAlpha: 0.9 }) },
+  { size: 'big', shadow: starField(35, { ...AREA, seed: 37, minAlpha: 0.8, maxAlpha: 1 }) },
 ]
 
 const arrivalOf = (name: string) => props.family.find((f) => f.name === name)?.arrival
@@ -52,6 +52,8 @@ const failed = ref(new Set<string>())
             <img
               v-if="!failed.has(c.name)"
               :src="photoUrl(c)"
+              width="116"
+              height="116"
               :alt="t('cat.photoTag', { name: c.name })"
               loading="lazy"
               decoding="async"
@@ -331,6 +333,17 @@ const failed = ref(new Set<string>())
   }
 }
 
+@media (max-width: 900px) {
+  /* smaller, tucked in the corner, clear of the title */
+  .memorial__moon {
+    top: 8px;
+    right: 24px;
+    width: 32px;
+    height: 32px;
+    box-shadow: -7px 4px 0 0 #fbecc4;
+  }
+}
+
 @media (max-width: 640px) {
   .memorial__sky {
     padding: 48px 16px 120px;
@@ -339,13 +352,11 @@ const failed = ref(new Set<string>())
   .memorial__cat:nth-child(odd) {
     margin-top: 0;
   }
-  /* smaller, tucked in the corner, clear of the title */
-  .memorial__moon {
-    top: 8px;
-    right: 24px;
-    width: 32px;
-    height: 32px;
-    box-shadow: -7px 4px 0 0 #fbecc4;
+  .memorial__grid {
+    gap: 16px;
+  }
+  .memorial__cat {
+    width: 108px;
   }
 }
 

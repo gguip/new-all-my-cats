@@ -5,7 +5,7 @@ import { createI18n } from 'vue-i18n'
 import messages from 'src/i18n'
 import MemorialSection from 'src/components/MemorialSection.vue'
 import { CATS, type Cat } from 'src/data/cats'
-import type { FamilyCat } from 'src/data/family'
+import { FAMILY, type FamilyCat } from 'src/data/family'
 
 function mountSection(props: { cats?: Cat[]; family?: FamilyCat[] } = {}, locale = 'pt-BR') {
   const i18n = createI18n({ legacy: false, locale, fallbackLocale: 'en', messages })
@@ -24,7 +24,9 @@ describe('MemorialSection', () => {
   })
 
   it('shows the arrival year from FAMILY', () => {
-    expect(mountSection().wrapper.get('.memorial__since').text()).toBe('desde 2018')
+    expect(mountSection().wrapper.findAll('.memorial__since').map((n) => n.text())).toEqual(
+      CATS.filter((c) => c.memorial).map((c) => 'desde ' + FAMILY.find((f) => f.name === c.name)!.arrival),
+    )
     expect(mountSection({}, 'en').wrapper.get('.memorial__since').text()).toBe('since 2018')
   })
 
