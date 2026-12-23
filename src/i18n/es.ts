@@ -48,6 +48,11 @@ const es: typeof en = {
     headEnd: '!',
     sub: 'Los 17 — evaluados científicamente* en las características que más importan. (*no exactamente científico.)',
   },
+  memorial: {
+    title: 'Allá en el cielo de los gatos',
+    sub: 'Ya no están aquí, pero cada rincón de la casa todavía guarda un poquito de ellos.',
+    since: 'desde {year}',
+  },
   support: {
     headPre: 'Comparte el ',
     headHl1: 'Amor',

@@ -46,6 +46,11 @@ export default {
     headEnd: '!',
     sub: 'All 17 of them — scientifically* rated on the traits that matter most. (*not actually scientific.)',
   },
+  memorial: {
+    title: 'Up in cat heaven',
+    sub: "They're not here anymore, but every corner of the house still holds a little bit of them.",
+    since: 'since {year}',
+  },
   support: {
     headPre: 'Share the ',
     headHl1: 'Love',
