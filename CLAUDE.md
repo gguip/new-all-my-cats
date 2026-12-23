@@ -38,7 +38,7 @@ npm run format       # Prettier format all files
 
 ### Routing
 
-Hash-based routing (`vueRouterMode: 'hash'`):
+History-mode routing (`vueRouterMode: 'history'`). `vercel.json` rewrites every path to `index.html`, and `src/router/index.ts` moves old hash links (`/#/familia`) to the real path:
 - `/` — Landing page (MainLayout)
 - `/familia` — Family timeline (FullScreenLayout)
 

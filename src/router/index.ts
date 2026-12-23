@@ -6,6 +6,7 @@ import {
   createWebHistory,
 } from 'vue-router';
 import routes from './routes';
+import { legacyHashPath } from 'src/utils/legacyHashPath';
 
 /*
  * If not building with SSR mode, you can
@@ -17,6 +18,13 @@ import routes from './routes';
  */
 
 export default defineRouter((/* { store, ssrContext } */) => {
+  // The site used hash routing before (/#/familia). Keep those old links
+  // working by moving them to the real path before the router reads the URL.
+  if (typeof window !== 'undefined') {
+    const path = legacyHashPath(window.location.hash);
+    if (path) window.history.replaceState(null, '', path);
+  }
+
   const createHistory = process.env.SERVER
     ? createMemoryHistory
     : (process.env.VUE_ROUTER_MODE === 'history' ? createWebHistory : createWebHashHistory);
