@@ -5,6 +5,8 @@ import CatCard from './CatCard.vue'
 import { PawPrint } from './Illustrations'
 import { CATS, ATTRS } from 'src/data/cats'
 
+const LIVING = CATS.filter((c) => !c.memorial)
+
 const { t } = useI18n()
 </script>
 
@@ -25,7 +27,7 @@ const { t } = useI18n()
         :style="{ right: '6%', top: '70px', color: 'var(--tan-2)', opacity: 0.8, transform: 'rotate(20deg)' }"
       />
       <div class="team__grid">
-        <CatCard v-for="c in CATS" :key="c.name" :cat="c" :attrs="ATTRS" />
+        <CatCard v-for="c in LIVING" :key="c.name" :cat="c" :attrs="ATTRS" />
       </div>
     </div>
   </section>
