@@ -112,6 +112,17 @@ const ptBR: typeof en = {
     sexX: 'Desconhecido',
     none: '—',
   },
+  notFound: {
+    title: 'Página não encontrada',
+    lines: [
+      '{name} derrubou essa página da mesa.',
+      '{name} escondeu essa página debaixo do sofá.',
+      '{name} sentou em cima dessa página e não quer sair.',
+    ],
+    sub: 'O endereço pode estar errado, ou a página fugiu pela janela.',
+    cta: 'Voltar pra casa',
+    reroll: 'Culpar outro gato',
+  },
 }
 
 export default ptBR

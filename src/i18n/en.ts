@@ -110,4 +110,15 @@ export default {
     sexX: 'Unknown',
     none: '—',
   },
+  notFound: {
+    title: 'Page not found',
+    lines: [
+      '{name} knocked this page off the table.',
+      '{name} hid this page under the couch.',
+      "{name} is sitting on this page and won't move.",
+    ],
+    sub: 'The address may be wrong, or the page slipped out the window.',
+    cta: 'Back home',
+    reroll: 'Blame another cat',
+  },
 }

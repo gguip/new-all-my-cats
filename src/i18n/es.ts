@@ -112,6 +112,17 @@ const es: typeof en = {
     sexX: 'Desconocido',
     none: '—',
   },
+  notFound: {
+    title: 'Página no encontrada',
+    lines: [
+      '{name} tiró esta página de la mesa.',
+      '{name} escondió esta página debajo del sofá.',
+      '{name} se sentó sobre esta página y no piensa moverse.',
+    ],
+    sub: 'La dirección puede estar mal, o la página se escapó por la ventana.',
+    cta: 'Volver a casa',
+    reroll: 'Culpar a otro gato',
+  },
 }
 
 export default es
