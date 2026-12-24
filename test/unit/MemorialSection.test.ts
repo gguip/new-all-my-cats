@@ -5,9 +5,8 @@ import { createI18n } from 'vue-i18n'
 import messages from 'src/i18n'
 import MemorialSection from 'src/components/MemorialSection.vue'
 import { CATS, type Cat } from 'src/data/cats'
-import { FAMILY, type FamilyCat } from 'src/data/family'
 
-function mountSection(props: { cats?: Cat[]; family?: FamilyCat[] } = {}, locale = 'pt-BR') {
+function mountSection(props: { cats?: Cat[] } = {}, locale = 'pt-BR') {
   const i18n = createI18n({ legacy: false, locale, fallbackLocale: 'en', messages })
   const wrapper = mount(MemorialSection, { props, global: { plugins: [i18n] } })
   return { wrapper, i18n }
@@ -23,11 +22,10 @@ describe('MemorialSection', () => {
     )
   })
 
-  it('shows the arrival year from FAMILY', () => {
-    expect(mountSection().wrapper.findAll('.memorial__since').map((n) => n.text())).toEqual(
-      CATS.filter((c) => c.memorial).map((c) => 'desde ' + FAMILY.find((f) => f.name === c.name)!.arrival),
-    )
-    expect(mountSection({}, 'en').wrapper.get('.memorial__since').text()).toBe('since 2018')
+  it('shows no year under the names', () => {
+    const items = mountSection().wrapper.findAll('.memorial__cat')
+    expect(items.length).toBeGreaterThan(0)
+    for (const item of items) expect(item.text()).not.toMatch(/\d{4}/)
   })
 
   it('translates title and subtitle', async () => {
@@ -45,11 +43,9 @@ describe('MemorialSection', () => {
     expect(mountSection().wrapper.findAll('.stat')).toHaveLength(0)
   })
 
-  it('omits the since line when the cat has no family entry', () => {
-    const { wrapper } = mountSection({ cats: [mingau], family: [] })
+  it('accepts a custom list of cats', () => {
+    const { wrapper } = mountSection({ cats: [mingau] })
     expect(wrapper.findAll('.memorial__name').map((n) => n.text())).toEqual(['Mingau'])
-    expect(wrapper.findAll('.memorial__since')).toHaveLength(0)
-    expect(wrapper.text()).not.toContain('undefined')
   })
 
   it('hides a photo that fails to load', async () => {

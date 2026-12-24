@@ -31,9 +31,11 @@ npm run format       # Prettier format all files
 - `src/components/` — UI components; `family/` subdirectory for timeline-specific components
 - `src/composables/` — Reusable composition functions (`useScrollReveal`, `useNavScroll`)
 - `src/css/` — SCSS + design tokens in `css/tokens/` (colors, typography, spacing)
-- `src/data/` — Static data (`cats.ts` with 18 cat profiles, `family.ts` with timeline data)
-- `src/i18n/` — Locale message files; locale persisted to localStorage key `catastrophe.locale`
-- `src/pages/` — Route components (`IndexPage`, `FamilyTreePage`, `ErrorNotFound`)
+- `src/data/` — Static data. `cats.ts` is the single source for every cat, living and memorial. `family.ts` only re-exports the same records as `FAMILY` for the timeline.
+- `src/i18n/` — Locale message files; locale persisted to localStorage key `catastrophe.locale`. `catCount.ts` feeds the cat count into the copy.
+- `src/lib/` — Pure logic without Vue (`familyTimeline`, `starField`, `numberWords`)
+- `src/utils/` — Small helpers (`photoUrl`, `slugify`, `yearsHome`, `htmlLang`, `legacyHashPath`)
+- `src/pages/` — Route components (`IndexPage`, `FamilyTreePage`, `ErrorNotFound`, `PhotoStudioPage`)
 - `src/layouts/` — `MainLayout` (standard nav/footer), `FullScreenLayout` (family timeline)
 
 ### Routing
@@ -41,6 +43,7 @@ npm run format       # Prettier format all files
 History-mode routing (`vueRouterMode: 'history'`). `vercel.json` rewrites every path to `index.html`, and `src/router/index.ts` moves old hash links (`/#/familia`) to the real path:
 - `/` — Landing page (MainLayout)
 - `/familia` — Family timeline (FullScreenLayout)
+- `/studio` — Photo studio for preparing cat photos (`PhotoStudioPage`), only in dev builds
 
 ### Styling
 
@@ -51,4 +54,6 @@ History-mode routing (`vueRouterMode: 'history'`). `vercel.json` rewrites every 
 
 ### Data Types
 
-Cat profiles in `src/data/cats.ts` use personality attributes: `fome`, `brincalhao`, `dorminhoco`, `ranzinza`, `briguento` (0-100 scale).
+Each record in `src/data/cats.ts` holds the personality attributes `fome`, `brincalhao`, `dorminhoco`, `ranzinza`, `briguento` (0-100 scale) and the timeline fields `arrival`, `birth`, `sex`, `momName`. `memorial: true` marks cats that have passed away; they leave the gallery and appear in the memorial section.
+
+Never write the number of cats in the copy. The texts in `src/i18n/` take it from `LIVING_CATS` through `catCount.ts`, which spells it out per locale, and `index.html` gets the share text through `htmlVariables` in `quasar.config.ts`.

@@ -3,9 +3,17 @@
 
 import { defineConfig } from '#q-app/wrappers';
 import { fileURLToPath } from 'node:url';
+import en from './src/i18n/en';
 
 export default defineConfig((ctx) => {
   return {
+    // Share and search text in index.html. The tagline carries the cat count,
+    // which comes from src/data/cats.ts.
+    htmlVariables: {
+      shareDescription: en.footer.tagline,
+      productDescription: `${en.footer.tagline} Meet the AllMyCats crew — sunbeam naps, a little affection, and endless zoomies.`,
+    },
+
     // https://v2.quasar.dev/quasar-cli-vite/prefetch-feature
     // preFetch: true,
 

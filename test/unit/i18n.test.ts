@@ -44,14 +44,4 @@ describe('i18n messages', () => {
     expect(messages.es.faq.items).toHaveLength(6)
     expect(messages['pt-BR'].faq.items).toHaveLength(6)
   })
-  it('builds the memorial since label with a year param', () => {
-    for (const [code, expected] of [
-      ['pt-BR', 'desde 2019'],
-      ['en', 'since 2019'],
-      ['es', 'desde 2019'],
-    ] as const) {
-      locale.value = code
-      expect(t('memorial.since', { year: 2019 })).toBe(expected)
-    }
-  })
 })

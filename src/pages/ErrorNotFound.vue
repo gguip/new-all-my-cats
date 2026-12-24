@@ -2,14 +2,14 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { LogoMark, PawPrint } from 'src/components/Illustrations';
-import { CATS } from 'src/data/cats';
+import { LIVING_CATS } from 'src/data/cats';
 import { photoUrl } from 'src/utils/photoUrl';
 
 const { t } = useI18n();
 const td = t as unknown as (key: string, named?: Record<string, unknown>) => string;
 
 // Only living cats take the blame; memorial cats stay out of the joke.
-const suspects = CATS.filter((c) => !c.memorial);
+const suspects = LIVING_CATS;
 const LINE_COUNT = 3;
 
 const pick = (max: number, avoid?: number): number => {

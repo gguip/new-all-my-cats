@@ -2,13 +2,14 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { CATS, type Cat } from 'src/data/cats'
-import { FAMILY, type FamilyCat } from 'src/data/family'
 import { starField } from 'src/lib/starField'
 import { photoUrl } from 'src/utils/photoUrl'
+import { slugify } from 'src/utils/slugify'
+import { PHOTO_BOUNDS } from 'src/data/photoBounds'
 
-const props = withDefaults(defineProps<{ cats?: Cat[]; family?: FamilyCat[] }>(), {
+// No dates under the names: next to "in memoriam" any year reads as the year they died.
+withDefaults(defineProps<{ cats?: Cat[] }>(), {
   cats: () => CATS.filter((c) => c.memorial),
-  family: () => FAMILY,
 })
 
 const { t } = useI18n()
@@ -20,7 +21,12 @@ const stars = [
   { size: 'big', shadow: starField(35, { ...AREA, seed: 37, minAlpha: 0.8, maxAlpha: 1 }) },
 ]
 
-const arrivalOf = (name: string) => props.family.find((f) => f.name === name)?.arrival
+// Each photo is a square with transparent padding, and the cat fills a different
+// share of it. Spacing the cats by what you see needs where the cat sits.
+const bounds = (c: Cat, i: number) => {
+  const b = PHOTO_BOUNDS[slugify(c.name)] ?? { left: 0, right: 1 }
+  return { '--d': `${(i * 0.7).toFixed(1)}s`, '--l': b.left, '--r': b.right }
+}
 
 // Photos that failed to load: the cat keeps its name, without a broken image.
 const failed = ref(new Set<string>())
@@ -47,7 +53,7 @@ const failed = ref(new Set<string>())
         <p class="memorial__sub">{{ t('memorial.sub') }}</p>
 
         <ul class="memorial__grid">
-          <li v-for="(c, i) in cats" :key="c.name" class="memorial__cat" :style="{ '--d': `${(i * 0.7).toFixed(1)}s` }">
+          <li v-for="(c, i) in cats" :key="c.name" class="memorial__cat" :style="bounds(c, i)">
             <span class="memorial__spark" aria-hidden="true">✦</span>
             <img
               v-if="!failed.has(c.name)"
@@ -60,9 +66,6 @@ const failed = ref(new Set<string>())
               @error="failed.add(c.name)"
             />
             <div class="memorial__name">{{ c.name }}</div>
-            <div v-if="arrivalOf(c.name)" class="memorial__since">
-              {{ t('memorial.since', { year: arrivalOf(c.name) }) }}
-            </div>
           </li>
         </ul>
 
@@ -229,15 +232,20 @@ const failed = ref(new Set<string>())
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
-  gap: 26px;
+  gap: 48px;
   margin: 34px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .memorial__cat {
+  --size: 116px;
   position: relative;
-  width: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* as wide as the visible cat, so the gap is the same between every pair */
+  width: calc((var(--r) - var(--l)) * var(--size));
   animation: memorial-bob 6s ease-in-out var(--d) infinite;
 }
 
@@ -247,8 +255,13 @@ const failed = ref(new Set<string>())
 
 .memorial__cat img {
   display: block;
-  width: 100%;
+  flex: none;
+  width: var(--size);
+  max-width: none;
   height: auto;
+  /* pull the transparent padding out of the layout, keep the glow visible */
+  margin-left: calc(var(--l) * var(--size) * -1);
+  margin-right: calc((1 - var(--r)) * var(--size) * -1);
   filter: sepia(0.35) saturate(0.7) drop-shadow(0 0 12px rgba(255, 236, 190, 0.35)) drop-shadow(2px 0 0 #fff)
     drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
 }
@@ -257,7 +270,7 @@ const failed = ref(new Set<string>())
   position: absolute;
   z-index: 1;
   top: -8px;
-  right: 2px;
+  right: -14px;
   color: #ffd99a;
   font-size: 17px;
   text-shadow: 0 0 6px rgba(255, 217, 154, 0.9);
@@ -271,12 +284,6 @@ const failed = ref(new Set<string>())
   line-height: 1;
   white-space: nowrap;
   color: #fff;
-}
-
-.memorial__since {
-  margin-top: 2px;
-  font-size: 11.5px;
-  opacity: 0.6;
 }
 
 /* rooftops; height follows the width so the roof cat is not cropped on narrow screens */
@@ -344,6 +351,14 @@ const failed = ref(new Set<string>())
   }
 }
 
+@media (min-width: 641px) and (max-width: 860px) {
+  /* the row no longer fits: wrap three and three instead of leaving one cat alone */
+  .memorial__grid {
+    max-width: 460px;
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 640px) {
   .memorial__sky {
     padding: 48px 16px 120px;
@@ -355,8 +370,17 @@ const failed = ref(new Set<string>())
   .memorial__grid {
     gap: 16px;
   }
+  /* equal cells keep the two columns tidy; the cat is centred in its cell */
   .memorial__cat {
+    --size: 108px;
     width: 108px;
+  }
+  .memorial__spark {
+    right: 4px;
+  }
+  .memorial__cat img {
+    margin-left: calc((var(--l) + var(--r) - 1) * var(--size) * -0.5);
+    margin-right: calc((var(--l) + var(--r) - 1) * var(--size) * 0.5);
   }
 }
 
